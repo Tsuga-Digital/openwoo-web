@@ -1,0 +1,23 @@
+OpenWoo PWA third-party software and artwork
+
+html5-qrcode 2.3.8 by Minhaz A V and contributors is distributed under the
+Apache License 2.0. OpenWoo modified camera sampling, decoding effort,
+large-image scaling and image cleanup. The upstream license accompanies
+this file in html5-qrcode-LICENSE.txt.
+
+The upstream package and readable TypeScript sources are in
+sources/html5-qrcode-2.3.8.tgz. Its bundled ZXing decoder includes Apache
+licensed code and Java-derived portions under GPL-2.0-only with the Classpath
+exception. The original headers are in the archive's third_party/zxing-js.umd.js.
+Their notices, GPL text and exception are also in sources/.
+Run python3 js/vendor/sources/rebuild.py --check from the repository root
+to reproduce and compare the OpenWoo bundle offline.
+
+Upstream source at the released revision:
+https://github.com/mebjas/html5-qrcode/tree/bd41bf14f401bb6d18fef5dc5c2de3e5e060fcc7
+
+Most navigation glyphs derive from Google Noto Emoji font outlines,
+distributed under the SIL Open Font License 1.1. See icons/ui/noto-emoji-OFL.txt.
+The camera is from Google's Noto Emoji image set under Apache License 2.0.
+The image copyright and revision are in icons/ui/noto-emoji-image-NOTICE.txt
+and icons/ui/noto-emoji-NOTICE.txt. The OW application icon is OpenWoo artwork.

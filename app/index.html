@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#7e22ce">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="OpenWoo">
+  <meta name="robots" content="noindex">
+  <script src="/js/theme.js"></script>
+  <title data-i18n="title">OpenWoo — WooCommerce Store Companion</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="icon" type="image/png" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">OW</div>
+        <div>
+          <p class="brand-title" id="topbar-store-name" dir="auto">OpenWoo</p>
+          <div class="brand-sub" id="topbar-store-sub" dir="auto">Connect a WooCommerce store</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="topbar-switch-btn" class="btn btn-sm hidden" type="button">
+          <span class="ui-icon icon-store" aria-hidden="true"></span><span data-i18n="stores">Stores</span>
+        </button>
+        <details id="language-menu" class="language-menu">
+          <summary id="language-trigger" class="btn btn-sm" aria-label="Language" data-i18n-label="language">
+            <span aria-hidden="true">🌐</span><span id="language-code" dir="ltr"></span>
+          </summary>
+          <div id="language-options" class="language-options" role="group" aria-label="Language" data-i18n-label="language">
+            <button type="button" class="btn" data-language-choice="" data-i18n="systemLanguage" aria-pressed="true">Device language</button>
+          </div>
+        </details>
+      </div>
+    </header>
+
+    <nav id="tabbar" class="tabbar hidden" aria-label="Main navigation" data-i18n-label="mainNavigation">
+      <button class="tab-btn active" data-tab="dashboard" type="button"><span class="ui-icon icon-dashboard" aria-hidden="true"></span><span data-i18n="dashboard">Dashboard</span></button>
+      <button class="tab-btn" data-tab="orders" type="button"><span class="ui-icon icon-orders" aria-hidden="true"></span><span data-i18n="orders">Orders</span></button>
+      <button class="tab-btn" data-tab="products" type="button"><span class="ui-icon icon-products" aria-hidden="true"></span><span data-i18n="products">Products</span></button>
+      <button class="tab-btn" data-tab="customers" type="button"><span class="ui-icon icon-customers" aria-hidden="true"></span><span data-i18n="customers">Customers</span></button>
+      <button class="tab-btn" data-tab="settings" type="button"><span class="ui-icon icon-settings" aria-hidden="true"></span><span data-i18n="stores">Stores</span></button>
+    </nav>
+
+    <main class="main-content">
+      <!-- Onboarding / Connect Store -->
+      <section id="view-connect" class="stack">
+        <div>
+          <h1 class="section-title" data-i18n="connectTitle">Connect your store</h1>
+          <p class="muted" data-i18n="connectIntro">Activate OpenWoo Companion in WordPress, then sign in with an API key, an Application Password, or a pairing code.</p>
+        </div>
+
+        <div id="connect-banner" class="notice hidden" role="status" tabindex="-1"></div>
+
+        <div class="row">
+          <button id="scan-qr-btn" class="btn" type="button"><img class="scan-icon" src="/icons/ui/camera.svg" width="22" height="22" alt=""><span data-i18n="scanQr">Scan QR code</span></button>
+          <a class="text-link" href="/#setup" data-i18n="setupGuide">Setup guide</a>
+        </div>
+
+        <form id="connect-form" class="stack">
+          <div>
+            <label class="field-label" for="connect-url" data-i18n="storeUrl">Store HTTPS URL</label>
+            <input id="connect-url" dir="ltr" autocapitalize="off" spellcheck="false" class="input" type="url" placeholder="https://shop.example.com" required autocomplete="url">
+          </div>
+          <div class="grid-2">
+            <div>
+              <label class="field-label" for="connect-key" data-i18n="consumerKey">Consumer key or WordPress username</label>
+              <input id="connect-key" dir="ltr" autocapitalize="off" spellcheck="false" class="input" type="text" placeholder="ck_…" required autocomplete="username">
+            </div>
+            <div>
+              <label class="field-label" for="connect-secret" data-i18n="consumerSecret">Consumer secret or Application Password</label>
+              <input id="connect-secret" dir="ltr" autocapitalize="off" spellcheck="false" class="input" type="password" placeholder="cs_..." required autocomplete="current-password">
+            </div>
+          </div>
+          <div>
+            <label class="field-label" for="connect-name" data-i18n="displayName">Display name (optional)</label>
+            <input id="connect-name" dir="auto" class="input" type="text" placeholder="My store" data-i18n-placeholder="myStore">
+          </div>
+          <label class="row muted" style="font-size:13px;">
+            <input id="connect-remember" type="checkbox" checked> <span data-i18n="remember">Keep me signed in</span>
+          </label>
+          <div class="row">
+            <button id="connect-submit-btn" class="btn btn-primary" type="submit" data-i18n="connect">Connect store</button>
+          </div>
+        </form>
+
+        <details class="pairing-details">
+          <summary data-i18n="pairingJson">Pairing JSON</summary>
+          <div class="stack">
+            <textarea id="qr-json-input" aria-label="Pairing JSON" data-i18n-label="pairingJson" dir="ltr" class="textarea mono" rows="3" placeholder='{"url":"https://shop.example.com","ck":"ck_...","cs":"cs_...","name":"Shop"}'></textarea>
+            <button id="import-qr-btn" class="btn btn-sm" type="button" data-i18n="importJson">Fill form from pairing JSON</button>
+          </div>
+        </details>
+
+        <div class="row">
+          <a class="text-link" href="/privacy" data-i18n="privacyPolicy">Privacy policy</a>
+          <a class="text-link" href="/support" data-i18n="support">Support</a>
+        </div>
+        <div class="row-between connect-footer">
+          <a class="text-link" href="/about" data-i18n="learnMore">Learn more</a>
+          <label class="theme-control"><span data-i18n="appearance">Appearance</span> <select class="select" data-theme-select><option value="" data-i18n="appearanceDevice">Device</option><option value="light" data-i18n="appearanceLight">Light</option><option value="dark" data-i18n="appearanceDark">Dark</option></select></label>
+        </div>
+
+        <div id="ios-install-card" class="card stack hidden">
+          <strong data-i18n="installOnIPhone">Install on iPhone</strong>
+          <p class="muted" data-i18n="installInstructions">In Safari, open the Share menu and choose Add to Home Screen.</p>
+        </div>
+      </section>
+
+      <!-- Dashboard Tab -->
+      <section id="tab-dashboard" class="stack hidden">
+        <div class="row-between">
+          <h2 class="section-title" data-i18n="dashboard">Dashboard</h2>
+          <div class="row">
+            <select aria-label="Date range" data-i18n-label="period" id="dashboard-period" class="select" style="width:auto; padding:7px 10px; font-size:13px;">
+              <option value="all" selected data-i18n="allTime">All time</option>
+              <option value="7" data-i18n="last7">Last 7 days</option>
+              <option value="30" data-i18n="last30">Last 30 days</option>
+              <option value="90" data-i18n="last90">Last 90 days</option>
+            </select>
+            <button id="dashboard-refresh-btn" class="btn btn-sm" type="button"><span class="ui-icon icon-refresh" aria-hidden="true"></span><span data-i18n="refresh">Refresh</span></button>
+          </div>
+        </div>
+
+        <div id="dashboard-notice" class="notice hidden" role="status"></div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label" data-i18n="grossSales">Gross sales</div>
+            <div class="kpi-value" id="kpi-sales">—</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label" data-i18n="orders">Orders</div>
+            <div class="kpi-value" id="kpi-orders">—</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label" data-i18n="toFulfill">To fulfill</div>
+            <div class="kpi-value" id="kpi-pending">—</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label" data-i18n="lowStock">Low stock</div>
+            <div class="kpi-value" id="kpi-low-stock">—</div>
+          </div>
+        </div>
+
+        <div class="card stack">
+          <div class="row-between">
+            <h3 data-i18n="orderStatusBreakdown">Order status breakdown</h3>
+            <span class="muted" id="kpi-tracked-label"></span>
+          </div>
+          <div id="dashboard-statuses" class="row"></div>
+        </div>
+
+        <div class="stack">
+          <div class="row-between">
+            <h3 data-i18n="recentOrders">Recent orders</h3>
+            <button id="dash-view-orders-btn" class="btn btn-sm" type="button" data-i18n="viewAll">View all</button>
+          </div>
+          <div id="dashboard-recent-orders" class="results"></div>
+        </div>
+      </section>
+
+      <!-- Orders Tab -->
+      <section id="tab-orders" class="stack hidden">
+        <div class="row-between">
+          <h2 class="section-title" data-i18n="orders">Orders</h2>
+          <button id="orders-refresh-btn" class="btn btn-sm" type="button"><span class="ui-icon icon-refresh" aria-hidden="true"></span><span data-i18n="refresh">Refresh</span></button>
+        </div>
+
+        <div class="row">
+          <input id="orders-search" dir="auto" aria-label="Search by order number or customer" data-i18n-label="searchOrders" class="input" type="search" placeholder="Search by order number or customer" data-i18n-placeholder="searchOrders" style="flex:1; min-width:180px;">
+        </div>
+
+        <div>
+          <label class="field-label" for="orders-status-filter" data-i18n="orderStatus">Order status</label>
+          <select id="orders-status-filter" class="select">
+            <option value="any" data-i18n="all">All</option>
+          </select>
+        </div>
+
+        <div id="orders-notice" class="notice hidden" role="status"></div>
+        <div id="orders-list" class="results"></div>
+        <button id="orders-load-more" class="btn btn-block hidden" type="button" data-i18n="moreOrders">Load more orders</button>
+      </section>
+
+      <!-- Products Tab -->
+      <section id="tab-products" class="stack hidden">
+        <div class="row-between">
+          <h2 class="section-title" data-i18n="products">Products</h2>
+          <button id="products-refresh-btn" class="btn btn-sm" type="button"><span class="ui-icon icon-refresh" aria-hidden="true"></span><span data-i18n="refresh">Refresh</span></button>
+        </div>
+        <input id="products-search" dir="auto" aria-label="Search by product name or SKU" data-i18n-label="searchProducts" class="input" type="search" placeholder="Search by product name or SKU" data-i18n-placeholder="searchProducts">
+        <div id="products-notice" class="notice hidden" role="status"></div>
+        <div id="products-list" class="results"></div>
+        <button id="products-load-more" class="btn btn-block hidden" type="button" data-i18n="moreProducts">Load more products</button>
+      </section>
+
+      <!-- Customers Tab -->
+      <section id="tab-customers" class="stack hidden">
+        <div class="row-between">
+          <h2 class="section-title" data-i18n="customers">Customers</h2>
+          <button id="customers-refresh-btn" class="btn btn-sm" type="button"><span class="ui-icon icon-refresh" aria-hidden="true"></span><span data-i18n="refresh">Refresh</span></button>
+        </div>
+        <input id="customers-search" dir="auto" aria-label="Search by customer name or email" data-i18n-label="searchCustomers" class="input" type="search" placeholder="Search by customer name or email" data-i18n-placeholder="searchCustomers">
+        <div id="customers-notice" class="notice hidden" role="status"></div>
+        <div id="customers-list" class="results"></div>
+        <button id="customers-load-more" class="btn btn-block hidden" type="button" data-i18n="moreCustomers">Load more customers</button>
+      </section>
+
+      <!-- Settings / Stores Tab -->
+      <section id="tab-settings" class="stack hidden">
+        <div class="row-between">
+          <h2 class="section-title" data-i18n="settings">Stores and settings</h2>
+          <label class="theme-control"><span data-i18n="appearance">Appearance</span> <select class="select" data-theme-select><option value="" data-i18n="appearanceDevice">Device</option><option value="light" data-i18n="appearanceLight">Light</option><option value="dark" data-i18n="appearanceDark">Dark</option></select></label>
+        </div>
+
+        <div class="card row-between">
+          <label class="row" for="settings-language-select">
+            <span class="ui-icon icon-language" aria-hidden="true"></span>
+            <strong data-i18n="language">Language</strong>
+          </label>
+          <select id="settings-language-select" class="select">
+            <option value="" data-i18n="systemLanguage">Device language</option>
+          </select>
+        </div>
+
+        <div class="card stack">
+          <div class="row-between">
+            <h3 data-i18n="connectedStores">Connected stores</h3>
+            <button id="settings-add-store-btn" class="btn btn-primary btn-sm" type="button" data-i18n="addStore">Add store</button>
+          </div>
+          <div id="settings-stores-list" class="stack"></div>
+        </div>
+
+        <div class="row">
+          <a class="text-link" href="/privacy" data-i18n="privacyPolicy">Privacy policy</a>
+          <a class="text-link" href="/support" data-i18n="support">Support</a>
+        </div>
+
+        <div class="card stack">
+          <h3 data-i18n="activeSession">Active session</h3>
+          <div id="settings-session-info" class="muted"></div>
+          <div class="row">
+            <button id="settings-logout-btn" class="btn btn-danger btn-sm" type="button" data-i18n="signOut">Sign out and revoke session</button>
+          </div>
+        </div>
+
+        <div class="card stack">
+          <h3 data-i18n="installOnIPhone">Install on iPhone</h3>
+          <p class="muted" data-i18n="installInstructions">In Safari, open the Share menu and choose Add to Home Screen.</p>
+        </div>
+        <div class="row">
+          <button id="settings-version-btn" class="btn btn-sm" type="button" data-i18n="appVersion">App version</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Order Detail + Tracking Scanner Modal -->
+  <div id="order-modal" tabindex="-1" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="om-title">
+    <div class="modal-sheet stack">
+      <div class="row-between">
+        <div>
+          <h3 id="om-title" data-i18n="order">Order</h3>
+          <div class="muted" id="om-subtitle"></div>
+        </div>
+        <button id="om-close" class="btn btn-sm dialog-close" type="button" data-i18n="close">Close</button>
+      </div>
+      <div id="om-notice" class="notice hidden" role="status"></div>
+
+      <div id="om-content" class="stack hidden">
+        <div class="grid-2">
+          <div>
+            <label class="field-label" for="om-status" data-i18n="orderStatus">Order status</label>
+            <select id="om-status" class="select"></select>
+          </div>
+          <div>
+            <span class="field-label" data-i18n="orderTotal">Order total</span>
+            <div id="om-total" style="font-size:18px; font-weight:700; padding-top:8px;"></div>
+          </div>
+        </div>
+
+        <div class="tracking-panel stack">
+          <div class="row-between">
+            <strong data-i18n="shippingTracking">Shipping tracking</strong>
+            <button id="om-scan-btn" class="btn btn-primary btn-sm" type="button" data-i18n="scanLabel">Scan shipping label</button>
+          </div>
+          <div>
+            <button id="om-photo-btn" class="btn btn-sm" type="button" data-i18n="scanLabelImage">Scan label image</button>
+            <input id="om-photo-input" type="file" accept="image/*" hidden>
+          </div>
+          <div id="om-scan-tip" class="notice notice-info scan-tip hidden">
+            <span data-i18n="trackingScanTip">Point your phone camera at the shipping label’s barcode. Review the tracking number, then save it to add it to the order.</span>
+            <button id="om-dismiss-scan-tip" class="btn btn-sm" type="button" aria-label="Close" data-i18n-label="close">×</button>
+          </div>
+          <div id="om-tracking-feedback" class="notice hidden" role="status" aria-atomic="true"></div>
+          <div id="om-current-tracking" class="muted" data-i18n="noTracking">No tracking assigned yet.</div>
+          <div id="om-scanner-wrap" class="stack hidden">
+            <div id="barcode-preview" class="scanner-box barcode-preview">
+              <div id="barcode-reader"></div>
+            </div>
+            <button id="om-stop-scan-btn" class="btn btn-sm" type="button" data-i18n="stopCamera">Stop camera</button>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label class="field-label" for="om-tracking-input" data-i18n="trackingNumber">Tracking number</label>
+              <input id="om-tracking-input" dir="ltr" autocapitalize="off" spellcheck="false" class="input mono" type="text" placeholder="Scan or enter the tracking number" data-i18n-placeholder="trackingPlaceholder">
+            </div>
+            <div>
+              <label class="field-label" for="om-carrier-select" data-i18n="carrier">Carrier</label>
+              <select id="om-carrier-select" class="select">
+                <option value="canada_post" data-i18n="canadaPost">Canada Post</option>
+                <option value="usps">USPS</option>
+                <option value="ups">UPS</option>
+                <option value="fedex">FedEx</option>
+                <option value="dhl">DHL</option>
+                <option value="purolator">Purolator</option>
+                <option value="estafeta">Estafeta</option>
+                <option value="correos_de_mexico">Correos de México</option>
+                <option value="other" data-i18n="other">Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="tracking-save">
+            <button id="om-save-tracking-btn" class="btn btn-primary btn-sm" type="button" data-i18n="saveTracking">Save tracking number</button>
+            <div role="status" aria-atomic="true">
+              <div id="om-tracking-save-feedback" class="notice hidden"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack">
+          <strong data-i18n="lineItems">Line items</strong>
+          <div id="om-items" class="stack"></div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <strong data-i18n="billing">Billing</strong>
+            <div id="om-billing" class="muted"></div>
+          </div>
+          <div>
+            <strong data-i18n="shipping">Shipping</strong>
+            <div id="om-shipping" class="muted"></div>
+          </div>
+        </div>
+
+        <div class="stack">
+          <strong data-i18n="orderNotes">Order notes</strong>
+          <div class="row">
+            <input id="om-note-input" dir="auto" class="input" type="text" placeholder="Add a private order note" data-i18n-placeholder="privateNote" aria-label="Add a private order note" data-i18n-label="privateNote" style="flex:1;">
+            <button id="om-add-note-btn" class="btn btn-sm" type="button" data-i18n="add">Add</button>
+          </div>
+          <div id="om-notes-list" class="stack"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Detail & Editor Modal -->
+  <div id="product-modal" tabindex="-1" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+    <div class="modal-sheet stack">
+      <div class="row-between">
+        <h3 id="pm-title" data-i18n="product">Product</h3>
+        <button id="pm-close" class="btn btn-sm dialog-close" type="button" data-i18n="close">Close</button>
+      </div>
+      <div id="pm-notice" class="notice hidden" role="status"></div>
+      <form id="pm-form" class="stack hidden">
+        <fieldset id="pm-fields" class="stack">
+          <div>
+            <label class="field-label" for="pm-name" data-i18n="name">Name</label>
+            <input id="pm-name" dir="auto" class="input" type="text" required>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label class="field-label" for="pm-regular-price" data-i18n="regularPrice">Regular price</label>
+              <input id="pm-regular-price" class="input" type="text" inputmode="decimal">
+            </div>
+            <div>
+              <label class="field-label" for="pm-sale-price" data-i18n="salePrice">Sale price</label>
+              <input id="pm-sale-price" class="input" type="text" inputmode="decimal">
+            </div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label class="field-label" for="pm-stock-qty" data-i18n="stockQuantity">Stock quantity</label>
+              <input id="pm-stock-qty" class="input" type="number" min="0">
+            </div>
+            <div>
+              <label class="field-label" for="pm-stock-status" data-i18n="stockStatus">Stock status</label>
+              <select id="pm-stock-status" class="select">
+                <option value="instock" data-i18n="inStock">In stock</option>
+                <option value="outofstock" data-i18n="outOfStock">Out of stock</option>
+                <option value="onbackorder" data-i18n="onBackorder">On backorder</option>
+              </select>
+            </div>
+          </div>
+          <div id="pm-variations-wrap" class="stack hidden">
+            <strong data-i18n="variations">Variations</strong>
+            <div id="pm-variations-list" class="stack"></div>
+          </div>
+        </fieldset>
+        <button id="pm-save-btn" class="btn btn-primary" type="submit" data-i18n="saveProduct">Save product changes</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Customer Detail Modal -->
+  <div id="customer-modal" tabindex="-1" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cm-title">
+    <div class="modal-sheet stack">
+      <div class="row-between">
+        <div>
+          <h3 id="cm-title" data-i18n="customer">Customer</h3>
+          <div class="muted" id="cm-email"></div>
+        </div>
+        <button id="cm-close" class="btn btn-sm dialog-close" type="button" data-i18n="close">Close</button>
+      </div>
+      <div id="cm-notice" class="notice hidden" role="status"></div>
+      <div id="cm-content" class="stack hidden">
+        <div id="cm-stats" class="row"></div>
+        <div class="grid-2">
+          <div>
+            <strong data-i18n="billingAddress">Billing address</strong>
+            <div id="cm-billing" class="muted"></div>
+          </div>
+          <div>
+            <strong data-i18n="shippingAddress">Shipping address</strong>
+            <div id="cm-shipping" class="muted"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="version-modal" tabindex="-1" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="version-title">
+    <div class="modal-sheet stack">
+      <div class="row-between">
+        <h3 id="version-title" data-i18n="appVersion">App version</h3>
+        <button id="version-close" class="btn btn-sm dialog-close" type="button" data-i18n="close">Close</button>
+      </div>
+      <strong id="version-build" class="mono" dir="ltr"></strong>
+      <div id="version-status" class="notice" role="status" aria-atomic="true"></div>
+      <div class="row">
+        <button id="version-check-btn" class="btn btn-sm" type="button" data-i18n="versionCheck">Check for updates</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR Pairing Scanner Modal -->
+  <div id="qr-modal" tabindex="-1" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="qr-title">
+    <div class="modal-sheet stack">
+      <div class="row-between">
+        <h3 id="qr-title" data-i18n="scanConnection">Scan connection QR code</h3>
+        <button id="qr-close" class="btn btn-sm dialog-close" type="button" data-i18n="close">Close</button>
+      </div>
+      <div id="qr-reader" class="scanner-box"></div>
+      <div id="qr-status" class="muted" role="status" data-i18n="cameraAim">Align the QR code inside the frame.</div>
+    </div>
+  </div>
+
+  <script src="/js/vendor/html5-qrcode.min.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

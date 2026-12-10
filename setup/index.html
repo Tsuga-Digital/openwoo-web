@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Connect your store | OpenWoo</title>
+  <meta name="description" content="Open your WordPress settings to connect a store to OpenWoo.">
+  <link rel="canonical" href="https://openwoo.tsuga.digital/setup">
+  <link rel="icon" href="/icons/icon-192.png">
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/site.css">
+  <script type="module" src="/js/setup.js"></script>
+  <script type="module" src="/js/analytics.js"></script>
+</head>
+<body class="site site-editorial">
+  <!-- site-header -->
+  <main class="site-width">
+    <section class="site-section site-grid setup-layout" id="setup" aria-labelledby="setup-heading">
+      <div class="setup-intro">
+        <h1 id="setup-heading" class="site-display">Connect your store</h1>
+        <p>Enter the address where WordPress is installed, including any subdirectory, to get links to the right screens in WP Admin.</p>
+        <form id="setup-form" class="setup-form stack">
+          <label class="field-label" for="setup-url">WordPress site address</label>
+          <input id="setup-url" class="input" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="shop.example.com" required aria-describedby="setup-error">
+          <button class="btn btn-primary" type="submit">Get WP Admin links</button>
+          <p id="setup-error" class="setup-error" role="status" hidden></p>
+        </form>
+      </div>
+      <div class="setup-paths">
+        <section class="setup-path">
+          <div class="setup-path-heading"><h2>Pair through OpenWoo Companion</h2><span class="setup-badge">Recommended</span></div>
+          <ol>
+            <li>In WP Admin, open <code>WooCommerce → OpenWoo Companion</code>. Choose key permissions and select <strong>Generate pairing QR</strong>.</li>
+            <li>Scan the code in OpenWoo, or copy and paste the pairing JSON if you’re setting up on the same device.</li>
+          </ol>
+          <p>For web or PWA access, add <code id="setup-origin">https://openwoo.tsuga.digital</code> to <strong>Allowed Webapp Origins</strong> on the same screen.</p>
+          <a id="setup-companion" class="btn" target="_blank" rel="noopener noreferrer" hidden>Open Companion settings ↗</a>
+        </section>
+        <section class="setup-path">
+          <div class="setup-path-heading"><h2>Create a WooCommerce REST API key</h2><span class="setup-badge">Native apps</span></div>
+          <ol>
+            <li>In WP Admin, open <code>WooCommerce → Settings → Advanced → REST API</code> and select <strong>Add key</strong>.</li>
+            <li>Use <strong>Read</strong> to browse or <strong>Read/Write</strong> to make changes. If you already have a native build, enter the consumer key and secret there.</li>
+          </ol>
+          <a id="setup-woocommerce" class="btn" target="_blank" rel="noopener noreferrer" hidden>Open WooCommerce API keys ↗</a>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="site-width site-footer row-between">
+    <a class="text-link" href="/">OpenWoo home</a>
+    <nav class="row" aria-label="Help"><a class="text-link" href="/privacy">Privacy policy</a> <a class="text-link" href="/support">Support</a></nav>
+    <fieldset class="theme-segments">
+      <legend>Appearance</legend>
+      <label><input type="radio" name="appearance" value="" data-theme-option checked><span>System</span></label>
+      <label><input type="radio" name="appearance" value="light" data-theme-option><span>Light</span></label>
+      <label><input type="radio" name="appearance" value="dark" data-theme-option><span>Dark</span></label>
+    </fieldset>
+  </footer>
+</body>
+</html>

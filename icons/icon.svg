@@ -1,0 +1,32 @@
+<svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4F5BD5"/>
+      <stop offset="100%" stop-color="#3730A3"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Background circle -->
+  <circle cx="256" cy="256" r="250" fill="url(#bgGrad)"/>
+  
+  <!-- Barcode bars -->
+  <g fill="white" opacity="0.95">
+    <rect x="120" y="160" width="14" height="192" rx="3"/>
+    <rect x="144" y="160" width="14" height="192" rx="3"/>
+    <rect x="168" y="160" width="22" height="192" rx="3"/>
+    <rect x="200" y="160" width="14" height="192" rx="3"/>
+    <rect x="224" y="160" width="14" height="192" rx="3"/>
+    <rect x="248" y="160" width="36" height="192" rx="3"/>
+    <rect x="294" y="160" width="14" height="192" rx="3"/>
+    <rect x="318" y="160" width="22" height="192" rx="3"/>
+    <rect x="350" y="160" width="14" height="192" rx="3"/>
+    <rect x="374" y="160" width="14" height="192" rx="3"/>
+  </g>
+  
+  <!-- Simulated glow layers (compatible alternative to filter) -->
+  <rect x="80" y="244" width="352" height="24" rx="12" fill="#00F5A0" opacity="0.15"/>
+  <rect x="85" y="247" width="342" height="18" rx="9" fill="#00F5A0" opacity="0.25"/>
+  
+  <!-- Main scan line -->
+  <rect x="90" y="249" width="332" height="14" rx="7" fill="#00F5A0"/>
+</svg>

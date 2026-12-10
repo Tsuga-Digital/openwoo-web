@@ -1,0 +1,42 @@
+[
+  {
+    "change": "Accept the tryHarder decoding option",
+    "before": "function e(e,r,n)",
+    "after": "function e(e,r,n,tryHarder)"
+  },
+  {
+    "change": "Pass the requested search effort to ZXing",
+    "before": "o.set(E.DecodeHintType.POSSIBLE_FORMATS,i),o.set(E.DecodeHintType.TRY_HARDER,!1),this.hints=o",
+    "after": "o.set(E.DecodeHintType.POSSIBLE_FORMATS,i),o.set(E.DecodeHintType.TRY_HARDER,!0===tryHarder),this.hints=o"
+  },
+  {
+    "change": "Pass decoding effort through the shim",
+    "before": "function t(t,e,r,n){this.EXECUTIONS_TO_REPORT_PERFORMANCE=100,this.executions=0,this.executionResults=[],this.wasPrimaryDecoderUsedInLastDecode=!1,this.verbose=r,e&&S.isSupported()?(this.primaryDecoder=new S(t,r,n),this.secondaryDecoder=new I(t,r,n)):this.primaryDecoder=new I(t,r,n)",
+    "after": "function t(t,e,r,n,tryHarder){this.EXECUTIONS_TO_REPORT_PERFORMANCE=100,this.executions=0,this.executionResults=[],this.wasPrimaryDecoderUsedInLastDecode=!1,this.verbose=r,e&&S.isSupported()?(this.primaryDecoder=new S(t,r,n),this.secondaryDecoder=new I(t,r,n,tryHarder)):this.primaryDecoder=new I(t,r,n,tryHarder)"
+  },
+  {
+    "change": "Keep the requested camera canvas width",
+    "before": "this.logger=e,this.fps=Y.SCAN_DEFAULT_FPS,t?(t.fps&&(this.fps=t.fps),this.disableFlip=!0===t.disableFlip,this.qrbox=t.qrbox,this.aspectRatio=t.aspectRatio,this.videoConstraints=t.videoConstraints):this.disableFlip=Y.DEFAULT_DISABLE_FLIP",
+    "after": "this.logger=e,this.fps=Y.SCAN_DEFAULT_FPS,t?(t.fps&&(this.fps=t.fps),this.disableFlip=!0===t.disableFlip,this.qrbox=t.qrbox,this.aspectRatio=t.aspectRatio,this.videoConstraints=t.videoConstraints,this.scanCanvasWidth=t.scanCanvasWidth):this.disableFlip=Y.DEFAULT_DISABLE_FLIP"
+  },
+  {
+    "change": "Forward the constructor option",
+    "before": "this.elementId=t,this.verbose=!1,\"boolean\"==typeof e?this.verbose=!0===e:e&&(r=e,this.verbose=!0===r.verbose,r.experimentalFeatures),this.logger=new d(this.verbose),this.qrcode=new y(this.getSupportedFormats(e),this.getUseBarCodeDetectorIfSupported(r),this.verbose,this.logger),this.foreverScanTimeout,this.shouldScan=!0,this.stateManagerProxy=z.create()",
+    "after": "this.elementId=t,this.verbose=!1,\"boolean\"==typeof e?this.verbose=!0===e:e&&(r=e,this.verbose=!0===r.verbose,r.experimentalFeatures),this.logger=new d(this.verbose),this.qrcode=new y(this.getSupportedFormats(e),this.getUseBarCodeDetectorIfSupported(r),this.verbose,this.logger,r&&r.tryHarder),this.foreverScanTimeout,this.shouldScan=!0,this.stateManagerProxy=z.create()"
+  },
+  {
+    "change": "Scale file decoding to 12 megapixels and center the quiet border",
+    "before": "var g=Y.FILE_SCAN_HIDDEN_CANVAS_PADDING,w=Math.max(o.width,u.width),m=Math.max(o.height,u.height),p=w+2*g,A=m+2*g,C=r.createCanvasElement(p,A)",
+    "after": "var g=Y.FILE_SCAN_HIDDEN_CANVAS_PADDING,w=Math.max(o.width,u.width),m=Math.max(o.height,u.height),fileScale=Math.min(1,Math.sqrt(12e6/(w*m))),p=(w=Math.max(1,Math.floor(w*fileScale)))+2*g,A=(m=Math.max(1,Math.floor(m*fileScale)))+2*g,C=r.createCanvasElement(p,A)"
+  },
+  {
+    "change": "Release the last scanned image during cleanup",
+    "before": "{this.clearElement()}",
+    "after": "{this.clearElement(),this.possiblyCloseLastScanImageFile()}"
+  },
+  {
+    "change": "Scale the guide crop to source video pixels",
+    "before": "this.context.drawImage(i,l,h,a,c,0,0,this.qrRegion.width,this.qrRegion.height)",
+    "after": "var scanScale=Math.min(1,(t.scanCanvasWidth||960)/a,480/c),scanWidth=Math.max(1,Math.round(a*scanScale)),scanHeight=Math.max(1,Math.round(c*scanScale)),scanCanvas=this.context.canvas;if(scanCanvas.width!==scanWidth||scanCanvas.height!==scanHeight){scanCanvas.width=scanWidth;scanCanvas.height=scanHeight}this.context.setTransform(1,0,0,1,0,0);this.context.drawImage(i,l,h,a,c,0,0,scanWidth,scanHeight)"
+  }
+]

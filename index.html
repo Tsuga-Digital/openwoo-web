@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>OpenWoo | A simpler WooCommerce store manager</title>
+  <meta name="description" content="Manage WooCommerce orders, stock, products, and customers from your phone. Connect directly to your WordPress store with OpenWoo.">
+  <link rel="canonical" href="https://openwoo.tsuga.digital/">
+  <link rel="icon" href="/icons/icon-192.png">
+  <script>
+    if (location.hash === '#setup') location.replace('/setup');
+    else if (!location.hash && (matchMedia('(display-mode: standalone)').matches || navigator.standalone === true)) {
+      location.replace('/app');
+    }
+  </script>
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/site.css">
+  <script type="module" src="/js/analytics.js"></script>
+</head>
+<body class="site site-editorial">
+  <!-- site-header -->
+
+  <main class="site-width">
+    <section class="hero site-grid" aria-labelledby="hero-heading">
+      <h1 id="hero-heading" class="site-display">Run your WooCommerce store from your phone.</h1>
+      <p>Check what needs shipping, update stock, and look up customers. OpenWoo gives you a focused workspace for the jobs you do every day.</p>
+      <div class="row hero-actions">
+        <a class="btn btn-primary" href="/app">Open web app</a>
+        <a class="text-link" href="#platforms">See app options <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <ul class="feature-list site-grid" role="list" aria-label="What you can do">
+      <li><span class="ui-icon icon-orders" aria-hidden="true"></span><div><strong>Fulfill orders</strong><p>Review orders, change statuses, and scan shipping labels.</p></div></li>
+      <li><span class="ui-icon icon-products" aria-hidden="true"></span><div><strong>Keep stock current</strong><p>Update inventory and prices, including product variations.</p></div></li>
+      <li><span class="ui-icon icon-customers" aria-hidden="true"></span><div><strong>Find customer details</strong><p>Look up the details you need to help a customer.</p></div></li>
+    </ul>
+
+    <section id="platforms" class="site-section site-grid setup-layout" aria-labelledby="platform-heading">
+      <div class="setup-intro">
+        <p class="site-kicker">Platforms</p>
+        <h2 id="platform-heading">Get OpenWoo</h2>
+      </div>
+      <div class="platform-list">
+        <article class="platform">
+          <img class="platform-icon" src="/icons/icon-192.png" width="48" height="48" alt="">
+          <div>
+            <h3>Installable web app (PWA)</h3>
+            <p>Open your store in a browser on your phone, tablet, or computer. To install it on iPhone or iPad, open the web app in Safari and choose <strong>Share → Add to Home Screen</strong>. On Android, open it in Chrome and choose <strong>Add to Home screen</strong> from the menu.</p>
+            <a class="text-link" href="/app">Open web app <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <template id="app-store-promotion">
+          <article class="platform platform-apple">
+            <div>
+              <h3>iPhone and iPad</h3>
+              <a class="app-store-badge" href="{{APP_STORE_URL}}"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" width="120" height="40" alt="Download OpenWoo on the App Store"></a>
+            </div>
+          </article>
+        </template>
+        <article class="platform">
+          <span class="platform-phone" aria-hidden="true"></span>
+          <div><h3>Android app</h3><p>Coming soon to Google Play.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="site-section site-grid setup-layout" aria-labelledby="connect-heading">
+      <div class="setup-intro">
+        <p class="site-kicker">Setup</p>
+        <h2 id="connect-heading">Connect your store</h2>
+        <p>Use your WordPress site address to get direct links to the right screens in WP Admin.</p>
+        <a class="text-link" href="/setup">Get WP Admin links <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="setup-paths">
+        <section class="setup-path">
+          <div class="setup-path-heading"><h3>Pair through OpenWoo Companion</h3><span class="setup-badge">Recommended</span></div>
+          <p>Generate a pairing QR code in WordPress, then scan it or paste the pairing JSON into OpenWoo. Companion is required for the web app and installed PWA.</p>
+        </section>
+        <section class="setup-path">
+          <div class="setup-path-heading"><h3>Use a WooCommerce REST API key</h3><span class="setup-badge">Native apps</span></div>
+          <p>If you already have a native build, you can connect with a key and secret from WooCommerce.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-width site-footer row-between">
+    <a class="text-link" href="/about">About OpenWoo</a>
+    <nav class="row" aria-label="Help"><a class="text-link" href="/privacy">Privacy policy</a> <a class="text-link" href="/support">Support</a> <a class="text-link" href="mailto:openwoo@protonmail.com">openwoo@protonmail.com</a></nav>
+    <fieldset class="theme-segments">
+      <legend>Appearance</legend>
+      <label><input type="radio" name="appearance" value="" data-theme-option checked><span>System</span></label>
+      <label><input type="radio" name="appearance" value="light" data-theme-option><span>Light</span></label>
+      <label><input type="radio" name="appearance" value="dark" data-theme-option><span>Dark</span></label>
+    </fieldset>
+  </footer>
+</body>
+</html>

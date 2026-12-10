@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>About OpenWoo | How it works and FAQ</title>
+  <meta name="description" content="Learn why OpenWoo exists, how it connects to WooCommerce, and how your store data and credentials are handled.">
+  <link rel="canonical" href="https://openwoo.tsuga.digital/about">
+  <link rel="icon" href="/icons/icon-192.png">
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/site.css">
+  <script type="module" src="/js/analytics.js"></script>
+</head>
+<body class="site site-editorial">
+  <!-- site-header -->
+  <main class="site-width">
+    <section class="site-section site-grid about-layout about-intro" aria-labelledby="about-heading">
+      <div>
+        <h1 id="about-heading" class="site-display">About OpenWoo</h1>
+      </div>
+      <div class="about-copy">
+        <p>Running a store means doing a few important things over and over. We built OpenWoo for that daily work. See what needs shipping, keep stock accurate, and find customer details when someone needs help.</p>
+        <p>OpenWoo gives those jobs a simple home. You connect your existing WooCommerce store and can start testing for free.</p>
+      </div>
+    </section>
+    <section class="site-section site-grid about-layout about-faq" aria-labelledby="faq-heading">
+      <div>
+        <h2 id="faq-heading">Frequently asked questions</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>Which devices can I use?</summary>
+          <p>The installable web app (PWA) works on phones, tablets, and computers. The native Android app is coming soon to Google Play.</p>
+          <p><a class="text-link" href="/#platforms">See app options and installation instructions <span aria-hidden="true">→</span></a></p>
+        </details>
+        <details>
+          <summary>How is my store data protected?</summary>
+          <p>OpenWoo sends store requests directly from your device to your WordPress site over HTTPS. WordPress and WooCommerce enforce the permissions associated with your credentials. The web app exchanges credentials for a revocable session token and saves that token in your browser until you sign out, remove the store, or clear site data.</p>
+        </details>
+        <details>
+          <summary>Can I share a pairing QR code?</summary>
+          <p>Keep the QR code and pairing JSON private. Both contain a WooCommerce API key and secret. If a code is exposed, revoke its key in WooCommerce and revoke affected sessions in OpenWoo Companion.</p>
+        </details>
+        <details>
+          <summary>Do I need the Companion plugin?</summary>
+          <p>The web app and installed PWA require OpenWoo Companion and an allowed web origin. If you already use a native build, you can also connect directly with WooCommerce REST API keys. Companion also provides the QR code and pairing JSON for guided setup.</p>
+          <p><a class="text-link" href="/setup">See the setup guide <span aria-hidden="true">→</span></a></p>
+        </details>
+        <details>
+          <summary>Does it cost anything?</summary>
+          <p>OpenWoo is free to use during testing.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer class="site-width site-footer row-between">
+    <a class="text-link" href="/">OpenWoo home</a>
+    <nav class="row" aria-label="Help"><a class="text-link" href="/privacy">Privacy policy</a> <a class="text-link" href="/support">Support</a></nav>
+    <fieldset class="theme-segments">
+      <legend>Appearance</legend>
+      <label><input type="radio" name="appearance" value="" data-theme-option checked><span>System</span></label>
+      <label><input type="radio" name="appearance" value="light" data-theme-option><span>Light</span></label>
+      <label><input type="radio" name="appearance" value="dark" data-theme-option><span>Dark</span></label>
+    </fieldset>
+  </footer>
+</body>
+</html>
