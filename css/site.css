@@ -136,7 +136,6 @@
 
 .setup-intro p { max-inline-size: 36ch; margin: .75rem 0 0; }
 .setup-intro .text-link { display: inline-block; margin-block-start: 1rem; }
-.platform-list { grid-column: span 7; }
 .platform { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 1rem; align-items: start; }
 .platform + .platform, template + .platform { margin-block-start: 1.5rem; padding-block-start: 1.5rem; border-block-start: 1px solid var(--border); }
 .platform h3 { font-size: 1.125rem; }
@@ -332,8 +331,8 @@
   .hero p { grid-column: 1 / span 6; }
   .feature-list li, .about-layout > :first-child { grid-column: span 4; }
   .about-layout > :last-child { grid-column: span 8; }
-  .setup-intro { grid-column: span 5; }
-  .setup-paths { grid-column: span 7; }
+  .split-layout > :first-child { grid-column: 1 / 6; }
+  .split-layout > :last-child { grid-column: 6 / -1; }
 }
 
 @media (max-width: 48rem) {
@@ -344,6 +343,6 @@
   .feature-list .ui-icon { margin-block: .2rem 0; }
   .feature-list li + li { border-block-start: 1px solid var(--border); }
   .feature-list li + li::before { display: none; }
-  .setup-layout, .about-layout { row-gap: 1.5rem; }
+  .split-layout, .about-layout { row-gap: 1.5rem; }
   .about-faq h2 { max-inline-size: none; }
 }
