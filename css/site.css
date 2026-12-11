@@ -207,6 +207,7 @@
 .about-copy { max-inline-size: 58ch; font-size: clamp(1.0625rem, 2vw, 1.25rem); }
 .about-copy p { margin-block: 0; }
 .about-copy p + p { margin-block-start: 1rem; }
+.source-links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-block-start: .5rem; }
 .about-faq h2 { max-inline-size: 14ch; }
 .faq-list details { border-block-end: 1px solid var(--border); }
 .faq-list summary {
